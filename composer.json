@@ -1,0 +1,65 @@
+{
+    "name": "sanadwa/laravel-whatsapp-sdk",
+    "description": "Framework-agnostic PHP SDK with optional Laravel integration for the SANAD WhatsApp Public API",
+    "homepage": "https://github.com/mPhpMaster/laravel-sanadwa-whatsapp-sdk",
+    "license": "MIT",
+    "support": {
+        "issues": "https://github.com/mPhpMaster/laravel-sanadwa-whatsapp-sdk/issues",
+        "source": "https://github.com/mPhpMaster/laravel-sanadwa-whatsapp-sdk",
+        "security": "https://github.com/mPhpMaster/laravel-sanadwa-whatsapp-sdk/security/advisories"
+    },
+    "require": {
+        "php": ">=8.1",
+        "guzzlehttp/guzzle": "^7",
+        "guzzlehttp/psr7": "^2",
+        "psr/http-client": "^1",
+        "psr/http-message": "^1|^2"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10",
+        "laravel/pint": "^1.18",
+        "phpstan/phpstan": "^1.12",
+        "illuminate/container": "^10|^11|^12",
+        "illuminate/config": "^10|^11|^12",
+        "illuminate/support": "^10|^11|^12",
+        "phpoption/phpoption": "^1.9",
+        "vlucas/phpdotenv": "^5.6"
+    },
+    "suggest": {
+        "illuminate/support": "Required for Laravel service provider and facade integration",
+        "illuminate/http": "Only needed when following the README webhook controller example"
+    },
+    "autoload": {
+        "psr-4": {
+            "Sanadwa\\WhatsApp\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Sanadwa\\WhatsApp\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Sanadwa\\WhatsApp\\Laravel\\SanadWhatsAppServiceProvider"
+            ],
+            "aliases": {
+                "SanadWhatsApp": "Sanadwa\\WhatsApp\\Laravel\\Facades\\SanadWhatsApp"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:unit": "phpunit tests/Unit",
+        "lint": "pint --test",
+        "format": "pint",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "check": [
+            "@lint",
+            "@analyse",
+            "@test"
+        ]
+    },
+    "minimum-stability": "stable"
+}
